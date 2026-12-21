@@ -6,19 +6,47 @@
 :root{--bg:#faf8f4;--fg:#26221d;--card:#fff;--muted:#6f675c;--ac:#8a5a2b;--line:#e6dfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}}
 :root[data-theme="dark"]{--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 18px);scroll-behavior:smooth}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
-header{padding:28px 18px 8px;max-width:760px;margin:0 auto}h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:var(--muted)}
-nav{display:flex;gap:6px;flex-wrap:wrap;max-width:760px;margin:12px auto;padding:0 18px}
+header{padding:28px 18px 8px;max-width:980px;margin:0 auto}h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:980px;margin:12px auto;padding:0 18px}
 nav a{padding:7px 14px;border:1px solid var(--line);border-radius:20px;color:var(--fg);text-decoration:none;font:14px system-ui,sans-serif;background:var(--card)}
 nav a.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-main{max-width:760px;margin:0 auto;padding:6px 18px 48px}
-h2{font-size:19px;color:var(--ac);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+main{max-width:980px;margin:0 auto;padding:6px 18px 48px}
+h2{font-size:19px;color:var(--ac);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px;scroll-margin-top:20px}
+h2:first-child{margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;transition:outline-color .2s,box-shadow .2s,transform .2s}
+.card.ev-card{cursor:pointer}
+.card.ev-card:hover{border-color:var(--ac)}
+.month-hi .card{outline:2px solid #eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
+.month-hi h2{color:#eab308}
+.card.date-hi{border-color:#eab308;box-shadow:0 0 0 2px rgba(234,179,8,.35)}
 .row{display:flex;gap:12px}.d{min-width:58px;font:600 13px system-ui,sans-serif;color:var(--ac);text-transform:uppercase}
 .t{font-weight:600}.m{color:var(--muted);font-size:14px}.pre{white-space:pre-wrap}
 .pp{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 18px system-ui,sans-serif;object-fit:cover;flex:none}
 .lock{border-style:dashed;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+
+.events-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.cal-panel{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:system-ui,sans-serif}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-title{font-weight:700;font-size:15px}
+.cal-btns{display:flex;gap:4px}
+.cal-btn{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer;font-size:13px}
+.cal-btn:hover{border-color:var(--ac)}
+.cal-dow,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+.cal-day{height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;position:relative;border:1px solid transparent}
+.cal-day.empty{pointer-events:none}
+.cal-day.has-ev{background:color-mix(in srgb,var(--ac) 20%,transparent);border-color:var(--ac);font-weight:700;cursor:pointer}
+.cal-day.has-ev:hover{background:#eab308;color:#1c1a17;border-color:#eab308}
+.cal-day.active-month-ev{box-shadow:inset 0 0 0 2px #eab308}
+.cal-foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cal-legend{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.cal-dot{width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block}
+.cal-events-mini{display:flex;flex-direction:column;gap:5px;max-height:170px;overflow:auto}
+.cal-ev-item{padding:6px 8px;border-radius:7px;background:var(--bg);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--fg);font-size:12px}
+.cal-ev-item:hover{border-color:#eab308}
+@media (max-width:840px){.events-wrap{grid-template-columns:1fr}.cal-panel{position:static;order:-1}}
 </style></head><body>
 <header><img src="Church Logo.jpg" alt="FFJICI Church Logo" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 2px solid #eab308;"><h1>FFJICI Church Hub</h1><p>Events, leaders and departments in one place</p></header>
 <nav id="nav"></nav><main id="app"></main>
@@ -37,13 +65,173 @@ var OFF=[["President","Ptr. Jeffery Rebelleza"],["Vice-President","Ptr. Irene Ed
 var BRD=["Ptr. Judy Rebelleza","Ptr. Ginalyn Garcia","Ptr. Josephine Rebelleza","Ptr. Ricky Baredo","Ptr. Charez Rebelleza","Ptr. Elfred Aquino"];
 var DEP=[["Youth Fellowship","Head: Ptr. Romeo","Every other month, 2:00 PM, rotating venues"],["Street Preaching","Head: Ricky Baredo","Men’s, women’s and young people’s rounds, every 4 months"],["Dawn Prayer","Head: Ptr. Ginalyn","Monthly, 3:00 AM, rotating venues. Jan 16 Mulig · Feb 20 Tagurano · Mar 20 Main Church · Apr 17 Bangkas · May 15 Catalunan Grande · Jun 19 Pequeño · Jul 17 Mulig · Aug 21 Pequeño · Sep 18 Bangkas · Oct 16 Main Church · Nov 20 Tagurano · Dec 18 Catalunan Grande"],["Prayer and Fasting","Head: Ptr. Jeffery Rebelleza","Four times a year, 9:00 AM–3:00 PM"],["Founding Anniversary","Head: Ptr. Irene Edmoyon","April 16, 2027"],["Baptism","Head: James Canoy","Every January"]];
 var MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var PAGES={events:"Events",officers:"Officers",depts:"Departments",leaders:"Leaders only"};
+
+var calYear=2027, calMonth=0, highlightedMonth="", highlightedDate="";
+
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function card(a,b,c){var d=h("div","card");d.appendChild(h("div","t",a));if(b)d.appendChild(h("div","m",b));if(c)d.appendChild(h("div","m",c));return d}
-function sec(app,t){app.appendChild(h("h2",null,t))}
-function events(app){var last="";EV.forEach(function(e){var d=new Date(e[0]+"T00:00:00"),k=MO[d.getMonth()]+" "+d.getFullYear();
-if(k!==last){sec(app,k);last=k}var c=h("div","card row"),dd=h("div","d",MO[d.getMonth()].slice(0,3)+" "+d.getDate());
-var b=h("div");b.appendChild(h("div","t",e[1]));b.appendChild(h("div","m",e[2]));c.appendChild(dd);c.appendChild(b);app.appendChild(c)})}
+function sec(app,t,id){var el=h("h2",null,t);if(id)el.id=id;app.appendChild(el);return el}
+
+function getEventsByMonth(ym){
+  return EV.filter(function(e){return e[0].slice(0,7)===ym});
+}
+
+function applyMonthHighlight(){
+  document.querySelectorAll(".month-group").forEach(function(grp){
+    grp.classList.toggle("month-hi", grp.dataset.ym===highlightedMonth);
+  });
+  document.querySelectorAll(".ev-card").forEach(function(c){
+    c.classList.toggle("date-hi", !!highlightedDate && c.dataset.date===highlightedDate);
+  });
+}
+
+function jumpToMonth(ym, dateStr, shouldScroll){
+  var parts=ym.split("-");
+  calYear=Number(parts[0]);
+  calMonth=Number(parts[1])-1;
+  highlightedMonth=ym;
+  highlightedDate=dateStr||"";
+  renderCalendarPanel();
+  applyMonthHighlight();
+  if(shouldScroll){
+    var target=document.querySelector('.month-group[data-ym="'+ym+'"]');
+    if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
+function renderCalendarPanel(){
+  var panel=document.getElementById("calPanel");
+  if(!panel)return;
+  panel.textContent="";
+
+  var ym=calYear+"-"+String(calMonth+1).padStart(2,"0");
+  var monthEvents=getEventsByMonth(ym);
+  var eventDayMap={};
+  monthEvents.forEach(function(e){
+    var day=Number(e[0].slice(8,10));
+    if(!eventDayMap[day])eventDayMap[day]=[];
+    eventDayMap[day].push(e);
+  });
+
+  var top=h("div","cal-top");
+  top.appendChild(h("div","cal-title",MO[calMonth]+" "+calYear));
+  var btns=h("div","cal-btns");
+  var prev=h("button","cal-btn","‹");
+  prev.type="button";
+  prev.title="Previous month";
+  prev.onclick=function(){
+    calMonth--;
+    if(calMonth<0){calMonth=11;calYear--}
+    highlightedMonth=calYear+"-"+String(calMonth+1).padStart(2,"0");
+    highlightedDate="";
+    renderCalendarPanel();
+    applyMonthHighlight();
+  };
+  var next=h("button","cal-btn","›");
+  next.type="button";
+  next.title="Next month";
+  next.onclick=function(){
+    calMonth++;
+    if(calMonth>11){calMonth=0;calYear++}
+    highlightedMonth=calYear+"-"+String(calMonth+1).padStart(2,"0");
+    highlightedDate="";
+    renderCalendarPanel();
+    applyMonthHighlight();
+  };
+  btns.appendChild(prev);btns.appendChild(next);
+  top.appendChild(btns);
+  panel.appendChild(top);
+
+  var dow=h("div","cal-dow");
+  DOW.forEach(function(d){dow.appendChild(h("div",null,d))});
+  panel.appendChild(dow);
+
+  var daysGrid=h("div","cal-days");
+  var firstDay=new Date(calYear,calMonth,1).getDay();
+  var totalDays=new Date(calYear,calMonth+1,0).getDate();
+  for(var i=0;i<firstDay;i++){daysGrid.appendChild(h("div","cal-day empty",""))}
+  for(var d=1;d<=totalDays;d++){
+    var cell=h("div","cal-day",String(d));
+    var dateStr=ym+"-"+String(d).padStart(2,"0");
+    if(eventDayMap[d]){
+      cell.classList.add("has-ev");
+      if(highlightedMonth===ym)cell.classList.add("active-month-ev");
+      cell.title=eventDayMap[d].map(function(x){return x[1]}).join(", ");
+      (function(ds,ymKey){
+        cell.onclick=function(){jumpToMonth(ymKey,ds,true)};
+      })(dateStr,ym);
+    }
+    daysGrid.appendChild(cell);
+  }
+  panel.appendChild(daysGrid);
+
+  var foot=h("div","cal-foot");
+  var legend=h("div","cal-legend");
+  legend.appendChild(h("span","cal-dot"));
+  legend.appendChild(h("span",null,"Tap an event card or highlighted day to focus the month"));
+  foot.appendChild(legend);
+
+  var list=h("div","cal-events-mini");
+  if(!monthEvents.length){
+    list.appendChild(h("div","m","No scheduled events in "+MO[calMonth]+" "+calYear+"."));
+  }else{
+    monthEvents.forEach(function(ev){
+      var btn=h("button","cal-ev-item");
+      btn.type="button";
+      btn.textContent=ev[0].slice(5)+" · "+ev[1];
+      btn.onclick=function(){jumpToMonth(ym,ev[0],true)};
+      list.appendChild(btn);
+    });
+  }
+  foot.appendChild(list);
+  panel.appendChild(foot);
+}
+
+function events(app){
+  var wrap=h("div","events-wrap");
+  var listCol=h("div");
+  var groups={};
+
+  EV.forEach(function(e){
+    var ym=e[0].slice(0,7);
+    if(!groups[ym])groups[ym]=[];
+    groups[ym].push(e);
+  });
+
+  Object.keys(groups).sort().forEach(function(ym){
+    var d=new Date(ym+"-01T00:00:00");
+    var grp=h("section","month-group");
+    grp.dataset.ym=ym;
+    sec(grp,MO[d.getMonth()]+" "+d.getFullYear());
+
+    groups[ym].forEach(function(e){
+      var ed=new Date(e[0]+"T00:00:00");
+      var c=h("div","card row ev-card");
+      c.dataset.date=e[0];
+      var dd=h("div","d",MO[ed.getMonth()].slice(0,3)+" "+ed.getDate());
+      var b=h("div");
+      b.appendChild(h("div","t",e[1]));
+      b.appendChild(h("div","m",e[2]));
+      c.appendChild(dd);c.appendChild(b);
+      c.onclick=function(){jumpToMonth(ym,e[0],true)};
+      grp.appendChild(c);
+    });
+    listCol.appendChild(grp);
+  });
+
+  var calCol=h("aside","cal-panel");
+  calCol.id="calPanel";
+
+  wrap.appendChild(listCol);
+  wrap.appendChild(calCol);
+  app.appendChild(wrap);
+
+  renderCalendarPanel();
+  applyMonthHighlight();
+}
+
 var PH={};
 function person(role,name){var c=h("div","card pp"),a;if(PH[name]){a=h("img","av");a.src=PH[name];a.alt=name}else{a=h("div","av",name.replace(/^(Ptr\.|Pastora)\s+/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join(""))}
 c.appendChild(a);var b=h("div");b.appendChild(h("div","t",name));if(role)b.appendChild(h("div","m",role));c.appendChild(b);return c}
@@ -52,10 +240,10 @@ sec(app,"Church officers");g=h("div","grid");OFF.forEach(function(o){g.appendChi
 sec(app,"Board members");g=h("div","grid");BRD.forEach(function(n){g.appendChild(person("",n))});app.appendChild(g)}
 function depts(app){sec(app,"Ministries and departments");DEP.forEach(function(d){app.appendChild(card(d[0],d[1],d[2]))});
 app.appendChild(h("p","m","More departments (music, men’s, women’s and others) can be added here."))}
-function lock(app,msg){app.appendChild(h("div","card lock",msg))}
+function lock(app,htmlMsg){var d=h("div","card lock");d.innerHTML=htmlMsg;app.appendChild(d)}
 function leaders(app){sec(app,"Leaders only");var box=h("div");app.appendChild(box);
-var msg='<strong>Note:</strong> Strictly for Leaders/Pastors only access.<br><br><a href="https://docs.google.com/document/d/1cy-kTU7N0dBelXV1_W6GiyHf6FEto-dBFFm7vvDFjBw/edit?usp=sharing" target="_blank" style="display:inline-block;padding:10px 18px;background:#eab308;color:#1c1a17;font-weight:bold;border-radius:8px;text-decoration:none;">View Leaders Only Minutes (Google Docs)</a>';
-var done=false,tm=setTimeout(function(){if(!done){done=true;lock(box,msg)}},10000);
+var msg='<strong>Note:</strong> Strictly for Leaders/Pastors only access.<br><br><a href="https://docs.google.com/document/d/1cy-kTU7N0dBelXV1_W6GiyHf6FEto-dBFFm7vvDFjBw/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#eab308;color:#1c1a17;font-weight:bold;border-radius:8px;text-decoration:none;">View Leaders Only Minutes (Google Docs)</a>';
+var done=false,tm=setTimeout(function(){if(!done){done=true;lock(box,msg)}},1500);
 (async function(){try{var db=window.claude&&await window.claude.use("db");if(!db){throw 0}
 var s=await db.collection("leaders").get();if(done)return;done=true;clearTimeout(tm);
 var rows=s.docs.map(function(x){return x.data()}).sort(function(a,b){return (a.order||0)-(b.order||0)});
