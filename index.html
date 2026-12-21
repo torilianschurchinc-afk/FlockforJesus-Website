@@ -54,7 +54,7 @@ function depts(app){sec(app,"Ministries and departments");DEP.forEach(function(d
 app.appendChild(h("p","m","More departments (music, men’s, women’s and others) can be added here."))}
 function lock(app,msg){app.appendChild(h("div","card lock",msg))}
 function leaders(app){sec(app,"Leaders only");var box=h("div");app.appendChild(box);
-var msg="This area is only for invited leaders. Sign in to claude.ai with the account you were invited with, then reopen this page.";
+var msg='<strong>Note:</strong> Strictly for Leaders/Pastors only access.<br><br><a href="https://docs.google.com/document/d/1cy-kTU7N0dBelXV1_W6GiyHf6FEto-dBFFm7vvDFjBw/edit?usp=sharing" target="_blank" style="display:inline-block;padding:10px 18px;background:#eab308;color:#1c1a17;font-weight:bold;border-radius:8px;text-decoration:none;">View Leaders Only Minutes (Google Docs)</a>';
 var done=false,tm=setTimeout(function(){if(!done){done=true;lock(box,msg)}},10000);
 (async function(){try{var db=window.claude&&await window.claude.use("db");if(!db){throw 0}
 var s=await db.collection("leaders").get();if(done)return;done=true;clearTimeout(tm);
