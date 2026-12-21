@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FFJICI Church Hub</title>
+<meta name="claude:search" content="Church information hub for FFJICI: 2027 events calendar, officers and board, department heads, and a leaders-only area for minutes and planning. Looks like a simple church community website with tabs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f4;--fg:#26221d;--card:#fff;--muted:#6f675c;--ac:#8a5a2b;--line:#e6dfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}}
+:root[data-theme="dark"]{--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
+header{padding:28px 18px 8px;max-width:760px;margin:0 auto}h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:760px;margin:12px auto;padding:0 18px}
+nav a{padding:7px 14px;border:1px solid var(--line);border-radius:20px;color:var(--fg);text-decoration:none;font:14px system-ui,sans-serif;background:var(--card)}
+nav a.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+main{max-width:760px;margin:0 auto;padding:6px 18px 48px}
+h2{font-size:19px;color:var(--ac);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.row{display:flex;gap:12px}.d{min-width:58px;font:600 13px system-ui,sans-serif;color:var(--ac);text-transform:uppercase}
+.t{font-weight:600}.m{color:var(--muted);font-size:14px}.pre{white-space:pre-wrap}
+.pp{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 18px system-ui,sans-serif;object-fit:cover;flex:none}
+.lock{border-style:dashed;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+</style></head><body>
+<header><h1>FFJICI Church Hub</h1><p>Events, leaders and departments in one place</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+var EV=[["2027-01-09","Water Baptism / Rebaptism","6:00 AM · Wear a white t-shirt · Bring your own towel"],
+["2027-01-16","Dawn Prayer","3:00 AM · Mulig"],["2027-01-30","Prayer and Fasting","9:00 AM–3:00 PM · Tagurano"],
+["2027-02-07","Youth Fellowship","2:00 PM · Main Church"],["2027-02-14","Hearts for Christ (Married Couples)","3:00 PM · Catalunan Grande"],
+["2027-04-04","Youth Fellowship","2:00 PM · Bangkas"],["2027-04-16","Founding Anniversary","8:00 AM · Church T-shirt provided"],
+["2027-04-18","Street Preaching: Men’s","3:00 PM"],["2027-04-24","Prayer and Fasting","9:00 AM–3:00 PM · Pequeño"],
+["2027-06-06","Youth Fellowship","2:00 PM · Catalunan Grande"],["2027-08-01","Youth Fellowship","2:00 PM · Mulig"],
+["2027-08-15","Street Preaching: Women’s","3:00 PM"],["2027-08-28","Prayer and Fasting","9:00 AM–3:00 PM · Catalunan Grande"],
+["2027-10-03","Youth Fellowship","2:00 PM · Tagurano"],["2027-11-07","Street Preaching: Young People","3:00 PM"],
+["2027-11-27","Prayer and Fasting","9:00 AM–3:00 PM · Main Church"],["2027-12-19","Year-End Celebration","Hosted by Catalunan Pequeño"]];
+var LEAD=[["Founder / Senior Pastor","Jun Rebelleza"],["Executive Pastor","Pastora Charez Rebelleza"]];
+var OFF=[["President","Ptr. Jeffery Rebelleza"],["Vice-President","Ptr. Irene Edmoyon"],["Secretary","Jolita Castañeros"],["Asst. Secretary","James Canoy"],["Treasurer","Ptr. Rizza Antoque"],["Auditor","Ptr. Edwin Lagaras"],["P.I.O.","Ptr. Roselyn Lagaras"],["Business Managers","Ptr. Roy Limocon, Ptr. Dexter Antoque"]];
+var BRD=["Ptr. Judy Rebelleza","Ptr. Ginalyn Garcia","Ptr. Josephine Rebelleza","Ptr. Ricky Baredo","Ptr. Charez Rebelleza","Ptr. Elfred Aquino"];
+var DEP=[["Youth Fellowship","Head: Ptr. Romeo","Every other month, 2:00 PM, rotating venues"],["Street Preaching","Head: Ricky Baredo","Men’s, women’s and young people’s rounds, every 4 months"],["Dawn Prayer","Head: Ptr. Ginalyn","Monthly, 3:00 AM, rotating venues. Jan 16 Mulig · Feb 20 Tagurano · Mar 20 Main Church · Apr 17 Bangkas · May 15 Catalunan Grande · Jun 19 Pequeño · Jul 17 Mulig · Aug 21 Pequeño · Sep 18 Bangkas · Oct 16 Main Church · Nov 20 Tagurano · Dec 18 Catalunan Grande"],["Prayer and Fasting","Head: Ptr. Jeffery Rebelleza","Four times a year, 9:00 AM–3:00 PM"],["Founding Anniversary","Head: Ptr. Irene Edmoyon","April 16, 2027"],["Baptism","Head: James Canoy","Every January"]];
+var MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var PAGES={events:"Events",officers:"Officers",depts:"Departments",leaders:"Leaders only"};
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function card(a,b,c){var d=h("div","card");d.appendChild(h("div","t",a));if(b)d.appendChild(h("div","m",b));if(c)d.appendChild(h("div","m",c));return d}
+function sec(app,t){app.appendChild(h("h2",null,t))}
+function events(app){var last="";EV.forEach(function(e){var d=new Date(e[0]+"T00:00:00"),k=MO[d.getMonth()]+" "+d.getFullYear();
+if(k!==last){sec(app,k);last=k}var c=h("div","card row"),dd=h("div","d",MO[d.getMonth()].slice(0,3)+" "+d.getDate());
+var b=h("div");b.appendChild(h("div","t",e[1]));b.appendChild(h("div","m",e[2]));c.appendChild(dd);c.appendChild(b);app.appendChild(c)})}
+var PH={};
+function person(role,name){var c=h("div","card pp"),a;if(PH[name]){a=h("img","av");a.src=PH[name];a.alt=name}else{a=h("div","av",name.replace(/^(Ptr\.|Pastora)\s+/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join(""))}
+c.appendChild(a);var b=h("div");b.appendChild(h("div","t",name));if(role)b.appendChild(h("div","m",role));c.appendChild(b);return c}
+function officers(app){sec(app,"Pastoral leadership");var g=h("div","grid");LEAD.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
+sec(app,"Church officers");g=h("div","grid");OFF.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
+sec(app,"Board members");g=h("div","grid");BRD.forEach(function(n){g.appendChild(person("",n))});app.appendChild(g)}
+function depts(app){sec(app,"Ministries and departments");DEP.forEach(function(d){app.appendChild(card(d[0],d[1],d[2]))});
+app.appendChild(h("p","m","More departments (music, men’s, women’s and others) can be added here."))}
+function lock(app,msg){app.appendChild(h("div","card lock",msg))}
+function leaders(app){sec(app,"Leaders only");var box=h("div");app.appendChild(box);
+var msg="This area is only for invited leaders. Sign in to claude.ai with the account you were invited with, then reopen this page.";
+var done=false,tm=setTimeout(function(){if(!done){done=true;lock(box,msg)}},10000);
+(async function(){try{var db=window.claude&&await window.claude.use("db");if(!db){throw 0}
+var s=await db.collection("leaders").get();if(done)return;done=true;clearTimeout(tm);
+var rows=s.docs.map(function(x){return x.data()}).sort(function(a,b){return (a.order||0)-(b.order||0)});
+if(!rows.length){lock(box,msg);return}
+rows.forEach(function(r){var c=h("div","card");c.appendChild(h("div","t",r.title));c.appendChild(h("div","m pre",r.body));box.appendChild(c)})}
+catch(e){if(!done){done=true;clearTimeout(tm);lock(box,msg)}}})()}
+function render(){var p=(location.hash||"#events").slice(1);if(!PAGES[p])p="events";
+var nav=document.getElementById("nav");nav.textContent="";Object.keys(PAGES).forEach(function(k){var a=h("a",k===p?"on":"",PAGES[k]);a.href="#"+k;nav.appendChild(a)});
+var app=document.getElementById("app");app.textContent="";({events:events,officers:officers,depts:depts,leaders:leaders})[p](app)}
+window.addEventListener("hashchange",render);render();
+</script></body></html>
