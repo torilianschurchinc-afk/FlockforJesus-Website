@@ -1,0 +1,23 @@
+{
+  "name": "FFJICI Church Hub",
+  "short_name": "FFJICI Hub",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c1a17",
+  "theme_color": "#8a5a2b",
+  "icons": [
+    {
+      "src": "Church Logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Church Logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
