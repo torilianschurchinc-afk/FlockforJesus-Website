@@ -534,19 +534,10 @@ function events(app){
   applyMonthHighlight();
 }
 
-// === PROFILE PHOTO UPLOAD (saved per device in localStorage) ===
-function getSavedPhoto(name){
-  try{return localStorage.getItem("ffj_ph_"+name) || PH[name] || ""}catch(e){return PH[name]||""}
-}
-function savePhoto(name,dataUrl){
-  try{localStorage.setItem("ffj_ph_"+name,dataUrl);toast("Profile photo updated for "+name)}
-  catch(e){toast("Photo is too large to save locally. Try a smaller image.")}
-}
+// === OFFICERS (Profile photos loaded from GitHub repo via PH object) ===
 function person(role,name){
   var c=h("div","card pp");
-  var wrap=h("div","av-wrap");
-  wrap.title="Click to upload photo";
-  var src=getSavedPhoto(name);
+  var src=PH[name] || "";
   var a;
   if(src){
     a=h("img","av");a.src=src;a.alt=name;
@@ -554,28 +545,14 @@ function person(role,name){
     var initials=name.replace(/^(Ptr\.|Pastora|Sis\.|Bro\.)\s+/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join("");
     a=h("div","av",initials);
   }
-  var badge=h("div","av-badge","📷");
-  var inp=document.createElement("input");
-  inp.type="file";inp.accept="image/*";inp.style.display="none";
-  inp.onchange=function(){
-    var f=inp.files && inp.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(ev){savePhoto(name,ev.target.result);render()};
-    r.readAsDataURL(f);
-  };
-  wrap.onclick=function(){inp.click()};
-  wrap.appendChild(a);wrap.appendChild(badge);wrap.appendChild(inp);
-
   var b=h("div");
   b.appendChild(h("div","t",name));
   if(role)b.appendChild(h("div","m",role));
-  c.appendChild(wrap);c.appendChild(b);
+  c.appendChild(a);c.appendChild(b);
   return c;
 }
 
 function officers(app){
-  var note=h("p","m","Tap any photo circle (📷) to upload a profile picture (saved locally on this device).");
-  app.appendChild(note);
   sec(app,"Pastoral leadership");
   var g=h("div","grid");LEAD.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
   sec(app,"Church officers");
