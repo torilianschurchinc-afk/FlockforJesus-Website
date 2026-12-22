@@ -347,11 +347,12 @@ function renderCountdown(parent){
     var days=Math.floor(diff/86400000);
     var hrs=Math.floor((diff%86400000)/3600000);
     var mins=Math.floor((diff%3600000)/60000);
-    timer.textContent=days+"d "+hrs+"h "+mins+"m to go";
+    var secs=Math.floor((diff%60000)/1000);
+    timer.textContent=days+"d "+hrs+"h "+mins+"m "+String(secs).padStart(2,"0")+"s to go";
   }
   tick();
   clearInterval(window._cdIv);
-  window._cdIv=setInterval(tick,30000);
+  window._cdIv=setInterval(tick,1000);
   left.appendChild(timer);
   box.appendChild(left);
 
