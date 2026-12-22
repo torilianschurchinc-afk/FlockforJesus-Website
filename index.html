@@ -1,30 +1,110 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>FFJICI Church Hub</title>
-<meta name="claude:search" content="Church information hub for FFJICI: 2027 events calendar, officers and board, department heads, and a leaders-only area for minutes and planning. Looks like a simple church community website with tabs.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FFJICI Church Hub</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FFJICI Hub">
+<link rel="apple-touch-icon" href="Church Logo.jpg">
+<link id="pwaManifest" rel="manifest" href="">
 <style>
-:root{--bg:#faf8f4;--fg:#26221d;--card:#fff;--muted:#6f675c;--ac:#8a5a2b;--line:#e6dfd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}}
-:root[data-theme="dark"]{--bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e}
+:root{
+  --bg:#faf8f4;--fg:#26221d;--card:#fff;--muted:#6f675c;--ac:#8a5a2b;--line:#e6dfd3;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1a17;--fg:#efe9df;--card:#26231f;--muted:#a79d8e;--ac:#d9a066;--line:#3a352e
+}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 18px);scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
-header{padding:28px 18px 8px;max-width:980px;margin:0 auto}h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:var(--muted)}
-nav{display:flex;gap:6px;flex-wrap:wrap;max-width:980px;margin:12px auto;padding:0 18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif;transition:background .2s,color .2s}
+
+header{padding:24px 18px 10px;max-width:980px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #eab308;flex:none}
+h1{margin:0;font-size:26px;line-height:1.15}
+header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.pill-btn{
+  padding:7px 12px;border:1px solid var(--line);border-radius:20px;
+  background:var(--card);color:var(--fg);font:600 13px system-ui,sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px
+}
+.pill-btn:hover{border-color:var(--ac)}
+.pill-btn.gold{background:#eab308;color:#1c1a17;border-color:#eab308}
+#installBtn{display:none}
+
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:980px;margin:10px auto;padding:0 18px}
 nav a{padding:7px 14px;border:1px solid var(--line);border-radius:20px;color:var(--fg);text-decoration:none;font:14px system-ui,sans-serif;background:var(--card)}
 nav a.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-main{max-width:980px;margin:0 auto;padding:6px 18px 48px}
+
+main{max-width:980px;margin:0 auto;padding:6px 18px 54px}
 h2{font-size:19px;color:var(--ac);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px;scroll-margin-top:20px}
 h2:first-child{margin-top:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;transition:outline-color .2s,box-shadow .2s,transform .2s}
+
+.countdown-box{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card));
+  border:1px solid var(--ac);border-radius:14px;padding:14px 16px;margin:8px 0 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  font-family:system-ui,sans-serif
+}
+.cd-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac)}
+.cd-title{font:700 18px Georgia,serif;margin:2px 0}
+.cd-meta{font-size:13px;color:var(--muted)}
+.cd-timer{font-weight:700;font-size:15px;color:#eab308;margin-top:4px}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px;font-family:system-ui,sans-serif}
+.chip{
+  padding:5px 11px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--fg);font-size:12px;cursor:pointer
+}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;transition:outline-color .2s,box-shadow .2s}
 .card.ev-card{cursor:pointer}
 .card.ev-card:hover{border-color:var(--ac)}
 .month-hi .card{outline:2px solid #eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
 .month-hi h2{color:#eab308}
 .card.date-hi{border-color:#eab308;box-shadow:0 0 0 2px rgba(234,179,8,.35)}
-.row{display:flex;gap:12px}.d{min-width:58px;font:600 13px system-ui,sans-serif;color:var(--ac);text-transform:uppercase}
-.t{font-weight:600}.m{color:var(--muted);font-size:14px}.pre{white-space:pre-wrap}
-.pp{display:flex;gap:12px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 18px system-ui,sans-serif;object-fit:cover;flex:none}
-.lock{border-style:dashed;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.row{display:flex;gap:12px}
+.d{min-width:58px;font:600 13px system-ui,sans-serif;color:var(--ac);text-transform:uppercase;padding-top:2px}
+.ev-body{flex:1;min-width:0}
+.t{font-weight:600}
+.m{color:var(--muted);font-size:14px}
+.pre{white-space:pre-wrap}
+.ev-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-family:system-ui,sans-serif}
+.mini-btn{
+  padding:4px 9px;border-radius:6px;border:1px solid var(--line);
+  background:var(--bg);color:var(--fg);font-size:11px;font-weight:600;
+  text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px
+}
+.mini-btn:hover{border-color:#eab308}
+
+.pp{display:flex;gap:12px;align-items:center;position:relative}
+.av-wrap{position:relative;flex:none;cursor:pointer}
+.av{
+  width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;font:600 18px system-ui,sans-serif;
+  object-fit:cover;flex:none;border:2px solid transparent
+}
+.av-wrap:hover .av{border-color:#eab308}
+.av-badge{
+  position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;
+  background:#eab308;color:#1c1a17;font:700 11px system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--card)
+}
+.lock{border-style:dashed;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
 
 .events-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
 .cal-panel{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:system-ui,sans-serif}
@@ -46,38 +126,257 @@ h2:first-child{margin-top:6px}
 .cal-events-mini{display:flex;flex-direction:column;gap:5px;max-height:170px;overflow:auto}
 .cal-ev-item{padding:6px 8px;border-radius:7px;background:var(--bg);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--fg);font-size:12px}
 .cal-ev-item:hover{border-color:#eab308}
-@media (max-width:840px){.events-wrap{grid-template-columns:1fr}.cal-panel{position:static;order:-1}}
-</style></head><body>
-<header><img src="Church Logo.jpg" alt="FFJICI Church Logo" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 2px solid #eab308;"><h1>FFJICI Church Hub</h1><p>Events, leaders and departments in one place</p></header>
-<nav id="nav"></nav><main id="app"></main>
+.toast{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  background:#1c1a17;color:#fff;padding:10px 16px;border-radius:20px;
+  font:13px system-ui,sans-serif;border:1px solid #eab308;z-index:99;
+  opacity:0;pointer-events:none;transition:opacity .25s
+}
+.toast.show{opacity:1}
+@media (max-width:840px){
+  .events-wrap{grid-template-columns:1fr}
+  .cal-panel{position:static;order:-1}
+  .brand img{width:68px;height:68px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="Church Logo.jpg" alt="FFJICI Church Logo">
+    <div>
+      <h1>FFJICI Church Hub</h1>
+      <p>Events, leaders and departments in one place</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="installBtn" class="pill-btn gold" type="button">📲 Install App</button>
+    <button id="themeBtn" class="pill-btn" type="button">🌙 Dark</button>
+  </div>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="toast" class="toast"></div>
+
 <script>
-var EV=[["2027-01-09","Water Baptism / Rebaptism","6:00 AM · Wear a white t-shirt · Bring your own towel"],
-["2027-01-16","Dawn Prayer","3:00 AM · Mulig"],["2027-01-30","Prayer and Fasting","9:00 AM–3:00 PM · Tagurano"],
-["2027-02-07","Youth Fellowship","2:00 PM · Main Church"],["2027-02-14","Hearts for Christ (Married Couples)","3:00 PM · Catalunan Grande"],
-["2027-04-04","Youth Fellowship","2:00 PM · Bangkas"],["2027-04-16","Founding Anniversary","8:00 AM · Church T-shirt provided"],
-["2027-04-18","Street Preaching: Men’s","3:00 PM"],["2027-04-24","Prayer and Fasting","9:00 AM–3:00 PM · Pequeño"],
-["2027-06-06","Youth Fellowship","2:00 PM · Catalunan Grande"],["2027-08-01","Youth Fellowship","2:00 PM · Mulig"],
-["2027-08-15","Street Preaching: Women’s","3:00 PM"],["2027-08-28","Prayer and Fasting","9:00 AM–3:00 PM · Catalunan Grande"],
-["2027-10-03","Youth Fellowship","2:00 PM · Tagurano"],["2027-11-07","Street Preaching: Young People","3:00 PM"],
-["2027-11-27","Prayer and Fasting","9:00 AM–3:00 PM · Main Church"],["2027-12-19","Year-End Celebration","Hosted by Catalunan Pequeño"]];
+// === DATA ===
+// Format: [YYYY-MM-DD, Title, Details, Category, StartHHMM, EndHHMM]
+var EV=[
+  ["2027-01-09","Water Baptism / Rebaptism","6:00 AM · Wear a white t-shirt · Bring your own towel","Special","06:00","09:00"],
+  ["2027-01-16","Dawn Prayer","3:00 AM · Mulig","Dawn Prayer","03:00","05:00"],
+  ["2027-01-30","Prayer and Fasting","9:00 AM–3:00 PM · Tagurano","Fasting","09:00","15:00"],
+  ["2027-02-07","Youth Fellowship","2:00 PM · Main Church","Youth","14:00","17:00"],
+  ["2027-02-14","Hearts for Christ (Married Couples)","3:00 PM · Catalunan Grande","Special","15:00","17:30"],
+  ["2027-02-20","Dawn Prayer","3:00 AM · Tagurano","Dawn Prayer","03:00","05:00"],
+  ["2027-03-20","Dawn Prayer","3:00 AM · Main Church","Dawn Prayer","03:00","05:00"],
+  ["2027-04-04","Youth Fellowship","2:00 PM · Bangkas","Youth","14:00","17:00"],
+  ["2027-04-16","Founding Anniversary","8:00 AM · Church T-shirt provided","Special","08:00","15:00"],
+  ["2027-04-17","Dawn Prayer","3:00 AM · Bangkas","Dawn Prayer","03:00","05:00"],
+  ["2027-04-18","Street Preaching: Men’s","3:00 PM","Street Preaching","15:00","17:00"],
+  ["2027-04-24","Prayer and Fasting","9:00 AM–3:00 PM · Pequeño","Fasting","09:00","15:00"],
+  ["2027-05-15","Dawn Prayer","3:00 AM · Catalunan Grande","Dawn Prayer","03:00","05:00"],
+  ["2027-05-17","Youth Camp 2027 (Day 1)","May 17–19, 2027 · Organizers: FFJICI YP Officers · Pledges due Jan 31","Youth","08:00","20:00"],
+  ["2027-05-18","Youth Camp 2027 (Day 2)","May 17–19, 2027 · FFJICI YP Officers","Youth","08:00","20:00"],
+  ["2027-05-19","Youth Camp 2027 (Day 3)","May 17–19, 2027 · FFJICI YP Officers","Youth","08:00","15:00"],
+  ["2027-06-06","Youth Fellowship","2:00 PM · Catalunan Grande","Youth","14:00","17:00"],
+  ["2027-06-19","Dawn Prayer","3:00 AM · Pequeño","Dawn Prayer","03:00","05:00"],
+  ["2027-07-17","Dawn Prayer","3:00 AM · Mulig","Dawn Prayer","03:00","05:00"],
+  ["2027-08-01","Youth Fellowship","2:00 PM · Mulig","Youth","14:00","17:00"],
+  ["2027-08-15","Street Preaching: Women’s","3:00 PM","Street Preaching","15:00","17:00"],
+  ["2027-08-21","Dawn Prayer","3:00 AM · Pequeño","Dawn Prayer","03:00","05:00"],
+  ["2027-08-28","Prayer and Fasting","9:00 AM–3:00 PM · Catalunan Grande","Fasting","09:00","15:00"],
+  ["2027-09-18","Dawn Prayer","3:00 AM · Bangkas","Dawn Prayer","03:00","05:00"],
+  ["2027-10-03","Youth Fellowship","2:00 PM · Tagurano","Youth","14:00","17:00"],
+  ["2027-10-16","Dawn Prayer","3:00 AM · Main Church","Dawn Prayer","03:00","05:00"],
+  ["2027-11-07","Street Preaching: Young People","3:00 PM","Street Preaching","15:00","17:00"],
+  ["2027-11-20","Dawn Prayer","3:00 AM · Tagurano","Dawn Prayer","03:00","05:00"],
+  ["2027-11-27","Prayer and Fasting","9:00 AM–3:00 PM · Main Church","Fasting","09:00","15:00"],
+  ["2027-12-18","Dawn Prayer","3:00 AM · Catalunan Grande","Dawn Prayer","03:00","05:00"],
+  ["2027-12-19","Year-End Celebration","Hosted by Catalunan Pequeño","Special","09:00","17:00"]
+];
+
 var LEAD=[["Founder / Senior Pastor","Ptr. Jun Rebelleza"],["Executive Pastor","Ptr. Charez Rebelleza"]];
-var OFF=[["President","Ptr. Jeffrey Rebelleza"],["Vice-President","Ptr. Irene Edmoyon"],["Secretary","Sis. Jolita Castañeros"],["Asst. Secretary","Ptr. James Mark Canoy"],["Treasurer","Ptr. Rizza Antoque"],["Auditor","Ptr. Edwin Lagaras"],["P.I.O.","Ptr. Roselyn Lagaras"],["Business Managers","Ptr. Roy Limocon, Ptr. Dexter Antoque"]];
+var OFF=[
+  ["President","Ptr. Jeffrey Rebelleza"],
+  ["Vice-President","Ptr. Irene Edmoyon"],
+  ["Secretary","Sis. Jolita Castañeros"],
+  ["Asst. Secretary","Ptr. James Mark Canoy"],
+  ["Treasurer","Ptr. Rizza Antoque"],
+  ["Auditor","Ptr. Edwin Lagaras"],
+  ["P.I.O.","Ptr. Roselyn Lagaras"],
+  ["Business Managers","Ptr. Roy Limocon, Ptr. Dexter Antoque"]
+];
 var BRD=["Ptr. Judy Rebelleza","Ptr. Ginalyn Garcia","Ptr. Josephine Rebelleza","Ptr. Ricky Baredo","Ptr. Charez Rebelleza","Ptr. Elfred Aquino"];
-var DEP=[["Youth Fellowship","Head: Ptr. Romeo","Every other month, 2:00 PM, rotating venues"],["Street Preaching","Head: Ptr. Ricky Baredo","Men’s, women’s and young people’s rounds, every 4 months"],["Dawn Prayer","Head: Ptr. Ginalyn","Monthly, 3:00 AM, rotating venues. Jan 16 Mulig · Feb 20 Tagurano · Mar 20 Main Church · Apr 17 Bangkas · May 15 Catalunan Grande · Jun 19 Pequeño · Jul 17 Mulig · Aug 21 Pequeño · Sep 18 Bangkas · Oct 16 Main Church · Nov 20 Tagurano · Dec 18 Catalunan Grande"],["Prayer and Fasting","Head: Ptr. Jeffrey Rebelleza","Four times a year, 9:00 AM–3:00 PM"],["Founding Anniversary","Head: Ptr. Irene Edmoyon","April 16, 2027"],["Baptism","Head: James Mark Canoy","Every January"]];
+var DEP=[
+  ["Youth Fellowship","Head: Ptr. Romeo","Every other month, 2:00 PM, rotating venues"],
+  ["Street Preaching","Head: Ptr. Ricky Baredo","Men’s, women’s and young people’s rounds, every 4 months"],
+  ["Dawn Prayer","Head: Ptr. Ginalyn","Monthly, 3:00 AM, rotating venues. Jan 16 Mulig · Feb 20 Tagurano · Mar 20 Main Church · Apr 17 Bangkas · May 15 Catalunan Grande · Jun 19 Pequeño · Jul 17 Mulig · Aug 21 Pequeño · Sep 18 Bangkas · Oct 16 Main Church · Nov 20 Tagurano · Dec 18 Catalunan Grande"],
+  ["Prayer and Fasting","Head: Ptr. Jeffrey Rebelleza","Four times a year, 9:00 AM–3:00 PM"],
+  ["Founding Anniversary","Head: Ptr. Irene Edmoyon","April 16, 2027"],
+  ["Baptism","Head: James Mark Canoy","Every January"]
+];
+
 var MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var CATS=["All","Dawn Prayer","Youth","Fasting","Street Preaching","Special"];
 var PAGES={events:"Events",officers:"Officers",depts:"Departments",leaders:"Leaders only"};
 
-var calYear=2027, calMonth=0, highlightedMonth="", highlightedDate="";
+var calYear=2027, calMonth=0, highlightedMonth="", highlightedDate="", activeCat="All";
+var PH={}; // Optional default repo image paths: e.g. {"Ptr. Jun Rebelleza": "jun.jpg"}
 
+// === PWA MANIFEST (dynamic for single-file GitHub Pages) ===
+(function(){
+  try{
+    var m={
+      name:"FFJICI Church Hub",
+      short_name:"FFJICI Hub",
+      start_url:"./",
+      display:"standalone",
+      background_color:"#1c1a17",
+      theme_color:"#8a5a2b",
+      icons:[{src:"Church Logo.jpg",sizes:"512x512",type:"image/jpeg"}]
+    };
+    var blob=new Blob([JSON.stringify(m)],{type:"application/manifest+json"});
+    document.getElementById("pwaManifest").href=URL.createObjectURL(blob);
+  }catch(e){}
+})();
+
+var deferredPrompt=null;
+var installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  installBtn.style.display="inline-flex";
+});
+installBtn.onclick=function(){
+  if(!deferredPrompt){
+    toast("Sa iPhone/Safari: tap Share → Add to Home Screen");
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(function(){deferredPrompt=null;installBtn.style.display="none"});
+};
+
+// === THEME TOGGLE ===
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  localStorage.setItem("ffj_theme",t);
+  var btn=document.getElementById("themeBtn");
+  btn.textContent=(t==="dark")?"☀️ Light":"🌙 Dark";
+}
+(function(){
+  var saved=localStorage.getItem("ffj_theme");
+  var prefersDark=window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+})();
+document.getElementById("themeBtn").onclick=function(){
+  var cur=document.documentElement.getAttribute("data-theme");
+  applyTheme(cur==="dark"?"light":"dark");
+};
+
+// === HELPERS ===
 function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function card(a,b,c){var d=h("div","card");d.appendChild(h("div","t",a));if(b)d.appendChild(h("div","m",b));if(c)d.appendChild(h("div","m",c));return d}
 function sec(app,t,id){var el=h("h2",null,t);if(id)el.id=id;app.appendChild(el);return el}
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm=setTimeout(function(){t.classList.remove("show")},2800);
+}
 
+// === CALENDAR & REMINDER LINKS ===
+function toGCalDate(dateStr, hhmm){
+  return dateStr.replace(/-/g,"")+"T"+(hhmm||"08:00").replace(":","")+"00";
+}
+function gcalUrl(ev){
+  var start=toGCalDate(ev[0],ev[4]);
+  var end=toGCalDate(ev[0],ev[5]);
+  var p=new URLSearchParams({
+    action:"TEMPLATE",
+    text:"FFJICI: "+ev[1],
+    details:ev[2],
+    dates:start+"/"+end,
+    ctz:"Asia/Manila"
+  });
+  return "https://calendar.google.com/calendar/render?"+p.toString();
+}
+function downloadICS(ev){
+  var dtStart=toGCalDate(ev[0],ev[4]);
+  var dtEnd=toGCalDate(ev[0],ev[5]);
+  var ics=[
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//FFJICI//Church Hub//EN",
+    "BEGIN:VEVENT",
+    "UID:"+ev[0]+"-"+ev[1].replace(/\W+/g,"")+"@ffjici",
+    "DTSTART;TZID=Asia/Manila:"+dtStart,
+    "DTEND;TZID=Asia/Manila:"+dtEnd,
+    "SUMMARY:FFJICI: "+ev[1],
+    "DESCRIPTION:"+ev[2],
+    "BEGIN:VALARM",
+    "TRIGGER:-PT60M",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Reminder: "+ev[1],
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  var blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="FFJICI-"+ev[0]+".ics";
+  a.click();
+  toast("Reminder saved! Open the .ics file to add the alert.");
+}
+
+// === COUNTDOWN ===
+function getNextEvent(){
+  var now=new Date();
+  for(var i=0;i<EV.length;i++){
+    var dt=new Date(EV[i][0]+"T"+(EV[i][4]||"00:00")+":00+08:00");
+    if(dt>now)return {ev:EV[i],dt:dt};
+  }
+  return {ev:EV[0],dt:new Date(EV[0][0]+"T"+(EV[0][4]||"00:00")+":00+08:00")};
+}
+function renderCountdown(parent){
+  var next=getNextEvent();
+  var box=h("div","countdown-box");
+  var left=h("div");
+  left.appendChild(h("div","cd-label","Next Upcoming Event"));
+  left.appendChild(h("div","cd-title",next.ev[1]));
+  left.appendChild(h("div","cd-meta",next.ev[0]+" · "+next.ev[2]));
+  var timer=h("div","cd-timer");
+  function tick(){
+    var diff=next.dt-new Date();
+    if(diff<=0){timer.textContent="Happening now!";return}
+    var days=Math.floor(diff/86400000);
+    var hrs=Math.floor((diff%86400000)/3600000);
+    var mins=Math.floor((diff%3600000)/60000);
+    timer.textContent=days+"d "+hrs+"h "+mins+"m to go";
+  }
+  tick();
+  clearInterval(window._cdIv);
+  window._cdIv=setInterval(tick,30000);
+  left.appendChild(timer);
+  box.appendChild(left);
+
+  var acts=h("div","ev-actions");
+  var g=h("a","pill-btn gold","📅 Add to Google Cal");
+  g.href=gcalUrl(next.ev);g.target="_blank";g.rel="noopener";
+  var al=h("button","pill-btn","🔔 Set Alert");
+  al.type="button";al.onclick=function(){downloadICS(next.ev)};
+  acts.appendChild(g);acts.appendChild(al);
+  box.appendChild(acts);
+  parent.appendChild(box);
+}
+
+// === MINI CALENDAR ===
 function getEventsByMonth(ym){
   return EV.filter(function(e){return e[0].slice(0,7)===ym});
 }
-
 function applyMonthHighlight(){
   document.querySelectorAll(".month-group").forEach(function(grp){
     grp.classList.toggle("month-hi", grp.dataset.ym===highlightedMonth);
@@ -86,7 +385,6 @@ function applyMonthHighlight(){
     c.classList.toggle("date-hi", !!highlightedDate && c.dataset.date===highlightedDate);
   });
 }
-
 function jumpToMonth(ym, dateStr, shouldScroll){
   var parts=ym.split("-");
   calYear=Number(parts[0]);
@@ -100,7 +398,6 @@ function jumpToMonth(ym, dateStr, shouldScroll){
     if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
   }
 }
-
 function renderCalendarPanel(){
   var panel=document.getElementById("calPanel");
   if(!panel)return;
@@ -118,27 +415,17 @@ function renderCalendarPanel(){
   var top=h("div","cal-top");
   top.appendChild(h("div","cal-title",MO[calMonth]+" "+calYear));
   var btns=h("div","cal-btns");
-  var prev=h("button","cal-btn","‹");
-  prev.type="button";
-  prev.title="Previous month";
+  var prev=h("button","cal-btn","‹");prev.type="button";
   prev.onclick=function(){
-    calMonth--;
-    if(calMonth<0){calMonth=11;calYear--}
+    calMonth--;if(calMonth<0){calMonth=11;calYear--}
     highlightedMonth=calYear+"-"+String(calMonth+1).padStart(2,"0");
-    highlightedDate="";
-    renderCalendarPanel();
-    applyMonthHighlight();
+    highlightedDate="";renderCalendarPanel();applyMonthHighlight();
   };
-  var next=h("button","cal-btn","›");
-  next.type="button";
-  next.title="Next month";
+  var next=h("button","cal-btn","›");next.type="button";
   next.onclick=function(){
-    calMonth++;
-    if(calMonth>11){calMonth=0;calYear++}
+    calMonth++;if(calMonth>11){calMonth=0;calYear++}
     highlightedMonth=calYear+"-"+String(calMonth+1).padStart(2,"0");
-    highlightedDate="";
-    renderCalendarPanel();
-    applyMonthHighlight();
+    highlightedDate="";renderCalendarPanel();applyMonthHighlight();
   };
   btns.appendChild(prev);btns.appendChild(next);
   top.appendChild(btns);
@@ -170,7 +457,7 @@ function renderCalendarPanel(){
   var foot=h("div","cal-foot");
   var legend=h("div","cal-legend");
   legend.appendChild(h("span","cal-dot"));
-  legend.appendChild(h("span",null,"Tap an event card or highlighted day to focus the month"));
+  legend.appendChild(h("span",null,"Tap event card or day to jump & highlight"));
   foot.appendChild(legend);
 
   var list=h("div","cal-events-mini");
@@ -178,8 +465,7 @@ function renderCalendarPanel(){
     list.appendChild(h("div","m","No scheduled events in "+MO[calMonth]+" "+calYear+"."));
   }else{
     monthEvents.forEach(function(ev){
-      var btn=h("button","cal-ev-item");
-      btn.type="button";
+      var btn=h("button","cal-ev-item");btn.type="button";
       btn.textContent=ev[0].slice(5)+" · "+ev[1];
       btn.onclick=function(){jumpToMonth(ym,ev[0],true)};
       list.appendChild(btn);
@@ -189,12 +475,24 @@ function renderCalendarPanel(){
   panel.appendChild(foot);
 }
 
+// === PAGES ===
 function events(app){
+  renderCountdown(app);
+
+  var fbar=h("div","filters");
+  CATS.forEach(function(cat){
+    var b=h("button","chip"+(activeCat===cat?" on":""),cat);
+    b.type="button";
+    b.onclick=function(){activeCat=cat;render()};
+    fbar.appendChild(b);
+  });
+  app.appendChild(fbar);
+
   var wrap=h("div","events-wrap");
   var listCol=h("div");
   var groups={};
 
-  EV.forEach(function(e){
+  EV.filter(function(e){return activeCat==="All"||e[3]===activeCat}).forEach(function(e){
     var ym=e[0].slice(0,7);
     if(!groups[ym])groups[ym]=[];
     groups[ym].push(e);
@@ -211,9 +509,20 @@ function events(app){
       var c=h("div","card row ev-card");
       c.dataset.date=e[0];
       var dd=h("div","d",MO[ed.getMonth()].slice(0,3)+" "+ed.getDate());
-      var b=h("div");
+      var b=h("div","ev-body");
       b.appendChild(h("div","t",e[1]));
       b.appendChild(h("div","m",e[2]));
+
+      var acts=h("div","ev-actions");
+      var gc=h("a","mini-btn","📅 Google Cal");
+      gc.href=gcalUrl(e);gc.target="_blank";gc.rel="noopener";
+      gc.onclick=function(ev){ev.stopPropagation()};
+      var al=h("button","mini-btn","🔔 Remind Me");
+      al.type="button";
+      al.onclick=function(ev){ev.stopPropagation();downloadICS(e)};
+      acts.appendChild(gc);acts.appendChild(al);
+      b.appendChild(acts);
+
       c.appendChild(dd);c.appendChild(b);
       c.onclick=function(){jumpToMonth(ym,e[0],true)};
       grp.appendChild(c);
@@ -223,7 +532,6 @@ function events(app){
 
   var calCol=h("aside","cal-panel");
   calCol.id="calPanel";
-
   wrap.appendChild(listCol);
   wrap.appendChild(calCol);
   app.appendChild(wrap);
@@ -232,26 +540,86 @@ function events(app){
   applyMonthHighlight();
 }
 
-var PH={};
-function person(role,name){var c=h("div","card pp"),a;if(PH[name]){a=h("img","av");a.src=PH[name];a.alt=name}else{a=h("div","av",name.replace(/^(Ptr\.|Pastora)\s+/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join(""))}
-c.appendChild(a);var b=h("div");b.appendChild(h("div","t",name));if(role)b.appendChild(h("div","m",role));c.appendChild(b);return c}
-function officers(app){sec(app,"Pastoral leadership");var g=h("div","grid");LEAD.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
-sec(app,"Church officers");g=h("div","grid");OFF.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
-sec(app,"Board members");g=h("div","grid");BRD.forEach(function(n){g.appendChild(person("",n))});app.appendChild(g)}
-function depts(app){sec(app,"Ministries and departments");DEP.forEach(function(d){app.appendChild(card(d[0],d[1],d[2]))});
-app.appendChild(h("p","m","More departments (music, men’s, women’s and others) can be added here."))}
-function lock(app,htmlMsg){var d=h("div","card lock");d.innerHTML=htmlMsg;app.appendChild(d)}
-function leaders(app){sec(app,"Leaders only");var box=h("div");app.appendChild(box);
-var msg='<strong>Note:</strong> Strictly for Leaders/Pastors only access.<br><br><a href="https://docs.google.com/document/d/1cy-kTU7N0dBelXV1_W6GiyHf6FEto-dBFFm7vvDFjBw/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#eab308;color:#1c1a17;font-weight:bold;border-radius:8px;text-decoration:none;">View Leaders Only Minutes (Google Docs)</a>';
-var done=false,tm=setTimeout(function(){if(!done){done=true;lock(box,msg)}},1500);
-(async function(){try{var db=window.claude&&await window.claude.use("db");if(!db){throw 0}
-var s=await db.collection("leaders").get();if(done)return;done=true;clearTimeout(tm);
-var rows=s.docs.map(function(x){return x.data()}).sort(function(a,b){return (a.order||0)-(b.order||0)});
-if(!rows.length){lock(box,msg);return}
-rows.forEach(function(r){var c=h("div","card");c.appendChild(h("div","t",r.title));c.appendChild(h("div","m pre",r.body));box.appendChild(c)})}
-catch(e){if(!done){done=true;clearTimeout(tm);lock(box,msg)}}})()}
-function render(){var p=(location.hash||"#events").slice(1);if(!PAGES[p])p="events";
-var nav=document.getElementById("nav");nav.textContent="";Object.keys(PAGES).forEach(function(k){var a=h("a",k===p?"on":"",PAGES[k]);a.href="#"+k;nav.appendChild(a)});
-var app=document.getElementById("app");app.textContent="";({events:events,officers:officers,depts:depts,leaders:leaders})[p](app)}
-window.addEventListener("hashchange",render);render();
-</script></body></html>
+// === PROFILE PHOTO UPLOAD (saved per device in localStorage) ===
+function getSavedPhoto(name){
+  try{return localStorage.getItem("ffj_ph_"+name) || PH[name] || ""}catch(e){return PH[name]||""}
+}
+function savePhoto(name,dataUrl){
+  try{localStorage.setItem("ffj_ph_"+name,dataUrl);toast("Profile photo updated for "+name)}
+  catch(e){toast("Photo is too large to save locally. Try a smaller image.")}
+}
+function person(role,name){
+  var c=h("div","card pp");
+  var wrap=h("div","av-wrap");
+  wrap.title="Click to upload photo";
+  var src=getSavedPhoto(name);
+  var a;
+  if(src){
+    a=h("img","av");a.src=src;a.alt=name;
+  }else{
+    var initials=name.replace(/^(Ptr\.|Pastora|Sis\.|Bro\.)\s+/,"").split(" ").map(function(w){return w[0]}).slice(0,2).join("");
+    a=h("div","av",initials);
+  }
+  var badge=h("div","av-badge","📷");
+  var inp=document.createElement("input");
+  inp.type="file";inp.accept="image/*";inp.style.display="none";
+  inp.onchange=function(){
+    var f=inp.files && inp.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(ev){savePhoto(name,ev.target.result);render()};
+    r.readAsDataURL(f);
+  };
+  wrap.onclick=function(){inp.click()};
+  wrap.appendChild(a);wrap.appendChild(badge);wrap.appendChild(inp);
+
+  var b=h("div");
+  b.appendChild(h("div","t",name));
+  if(role)b.appendChild(h("div","m",role));
+  c.appendChild(wrap);c.appendChild(b);
+  return c;
+}
+
+function officers(app){
+  var note=h("p","m","Tap any photo circle (📷) to upload a profile picture (saved locally on this device).");
+  app.appendChild(note);
+  sec(app,"Pastoral leadership");
+  var g=h("div","grid");LEAD.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
+  sec(app,"Church officers");
+  g=h("div","grid");OFF.forEach(function(o){g.appendChild(person(o[0],o[1]))});app.appendChild(g);
+  sec(app,"Board members");
+  g=h("div","grid");BRD.forEach(function(n){g.appendChild(person("",n))});app.appendChild(g);
+}
+
+function depts(app){
+  sec(app,"Ministries and departments");
+  DEP.forEach(function(d){app.appendChild(card(d[0],d[1],d[2]))});
+  app.appendChild(h("p","m","More departments (music, men’s, women’s and others) can be added here."));
+}
+
+function lock(app,htmlMsg){
+  var d=h("div","card lock");
+  d.innerHTML=htmlMsg;
+  app.appendChild(d);
+}
+function leaders(app){
+  sec(app,"Leaders only");
+  var msg='<strong>Note:</strong> Strictly for Leaders/Pastors only access.<br><br><a href="https://docs.google.com/document/d/1cy-kTU7N0dBelXV1_W6GiyHf6FEto-dBFFm7vvDFjBw/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#eab308;color:#1c1a17;font-weight:bold;border-radius:8px;text-decoration:none;">View Leaders Only Minutes (Google Docs)</a>';
+  lock(app,msg);
+}
+
+function render(){
+  var p=(location.hash||"#events").slice(1);
+  if(!PAGES[p])p="events";
+  var nav=document.getElementById("nav");nav.textContent="";
+  Object.keys(PAGES).forEach(function(k){
+    var a=h("a",k===p?"on":"",PAGES[k]);
+    a.href="#"+k;nav.appendChild(a);
+  });
+  var app=document.getElementById("app");app.textContent="";
+  ({events:events,officers:officers,depts:depts,leaders:leaders})[p](app);
+}
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
